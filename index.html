@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>iPAS資訊安全工程師的攻防戰</title><meta name="theme-color" content="#16181C"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="攻防戰"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>iPAS資訊安全工程師的攻防戰</title><meta name="theme-color" content="#16181C"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="攻防戰"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"></head><body>
 <meta name="claude:search" content="手機優先的資安備考 App，供 iPAS 資訊安全工程師初級能力鑑定練習：講義、刷題、模擬考、錯題本、速記卡與風險計算工具，駭客與 SOC 終端機風格。名稱為「iPAS資訊安全工程師的攻防戰」。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -998,7 +998,24 @@ function vAbout(){
   return h;
 }
 
+function getBackup(){
+  var d={};
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^ipas-isec-l\d+-v1$/.test(k))d[k]=localStorage.getItem(k);}}catch(e){}
+  if(!GUEST&&KEY)d[KEY]=JSON.stringify(S);
+  return JSON.stringify({app:'ipas-isec',v:2,t:new Date().toISOString(),data:d});
+}
+function loadBackupFile(inp){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){$('#bk').value=String(r.result||'');var m=$('#bkmsg');m.hidden=false;m.textContent='已讀入備份檔，確認無誤後按「匯入並覆蓋進度」。';};
+  r.readAsText(f);
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;try{if(ui&&ui.tab==='me')render();}catch(x){}});
+window.addEventListener('appinstalled',function(){window.__pwaPrompt=null;});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
 var CHANGELOG=[
+ ['v2.5','2026-12-20',['新增 App 圖示（漸層盾牌與鎖），可加到手機主畫面，像一般 App 全螢幕開啟','支援離線：第一次連線載入後，沒有網路也能刷題、看講義與速記卡','「我的」頁新增「安裝到手機」說明，與一鍵安裝按鈕（支援的瀏覽器）','備份功能升級：一次備份與還原四個科目，並可下載備份檔、選檔匯入','網站更新後，下次連線會自動換成新版內容']],
  ['v2.4','2026-12-20',['四個科目的選項長度全面平衡：正解不再明顯比錯誤選項長，無法再靠字數猜答案；約 2,500 題的錯誤選項改為貼近情境的手寫誘答，移除生硬的結尾句','介面改為圓角卡片與按鈕，取代原本的缺角造型','App 標題、各頁標題與重點標題改為粉紅到紫到青的漸層字','題幹字級調整為 16、選項與講義內文為 14，一個畫面可看更多內容','初級與中級共四個科目正式上線，學習紀錄不受影響']],
  ['v2.3','2026-12-20',['「中級」新增科目二「資訊安全防護實務」（預覽版）：講義 11 個主題，含 AI 時代攻擊與防護','新增「近期資安事件與講義對照」單元：SharePoint ToolShell、Salesloft Drift、Shai-Hulud、React2Shell、MCP 與 AI 代理攻擊等，均標註發生時間與查證日期','題庫 981 題，含單選、複選與情境題組（約 33% 為難題）；模擬考 40 題、90 分鐘、70 分及格','科目一與初級學習紀錄不受影響']],
  ['v2.2','2026-12-20',['新增「中級」分頁：科目一「資訊安全規劃實務」上線，講義 12 個主題，另有 PQC 後量子密碼學必考專區','新增 AI 時代攻防與近期資安事件單元，事件均標註查證日期與來源性質','題庫含單選、複選與情境題組，模擬考比照官方 40 題、90 分鐘、70 分及格','初級兩科學習紀錄不受影響']],
@@ -1046,7 +1063,16 @@ function vMe(){
   h+='<div class="glabel">模擬考紀錄</div>';
   if(!S.exams.length)h+='<div class="card muted">還沒有模擬考紀錄。</div>';
   else{h+='<div class="tbl"><table><thead><tr><th>日期</th><th>版本</th><th>分數</th><th>用時</th></tr></thead><tbody>'+S.exams.slice(0,12).map(function(r){var d=new Date(r.t);return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</td><td>'+(r.type==='full'?'正式':'縮短')+'</td><td><b style="color:'+(r.score>=PASS?'var(--good)':'var(--bad)')+'">'+r.score+'</b> <span class="muted sm">'+r.correct+'/'+r.n+'</span></td><td class="mono">'+fmtTime(r.sec)+'</td></tr>';}).join('')+'</tbody></table></div>';}
-  h+='<div class="glabel">備份與換裝置</div><details><summary>匯出與匯入學習紀錄</summary><div><p class="sm muted">進度存在這個瀏覽器裡。換手機或清除瀏覽器資料前，先複製備份碼；新裝置貼上後匯入即可。</p><button class="btn" data-act="exportData">產生備份碼</button> <button class="btn" data-act="copyData">複製</button><label class="f" for="bk">備份碼</label><textarea id="bk" spellcheck="false" placeholder="按「產生備份碼」，或把備份碼貼在這裡再按匯入"></textarea><div class="row wrap" style="margin-top:8px"><button class="btn pri" data-act="importData">匯入並覆蓋目前進度</button></div><div class="res" id="bkmsg" hidden></div></div></details>';
+  var isApp=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  h+='<div class="glabel">安裝到手機</div><details'+(isApp?'':' open')+'><summary>'+(isApp?'目前已用 App 模式開啟':'加到主畫面，全螢幕、離線也能刷題')+'</summary><div>'+
+    '<p class="sm muted">安裝後會像一般 App 一樣有圖示、全螢幕開啟；第一次連線載入過後，沒有網路也能刷題與看講義。</p>'+
+    (window.__pwaPrompt?'<button class="btn pri" data-act="installApp">安裝到這個裝置</button>':'')+
+    '<p class="sm" style="margin:10px 0 4px"><b>iPhone／iPad（Safari）</b></p><p class="sm muted" style="margin:0">點下方「分享」圖示 → 「加入主畫面」 → 「新增」。</p>'+
+    '<p class="sm" style="margin:10px 0 4px"><b>Android（Chrome）</b></p><p class="sm muted" style="margin:0">點右上角「⋮」 → 「安裝應用程式」或「加到主畫面」。</p>'+
+    '<p class="sm" style="margin:10px 0 4px"><b>電腦（Chrome／Edge）</b></p><p class="sm muted" style="margin:0">網址列右側會出現安裝圖示，點一下即可。</p>'+
+    '<p class="sm" style="margin:10px 0 0;color:var(--warn,#FFB000)"><b>注意：</b>iPhone 從主畫面開啟的 App，進度與 Safari 是分開存放的。安裝後想帶走舊進度，請先在 Safari 按「產生備份碼」，再到 App 裡匯入。</p>'+
+    '</div></details>';
+  h+='<div class="glabel">備份與換裝置</div><details><summary>匯出與匯入學習紀錄（含全部四個科目）</summary><div><p class="sm muted">進度存在這個瀏覽器裡。換手機、改用主畫面 App 或清除瀏覽器資料前，先備份；新裝置貼上後匯入即可，一次還原四個科目。</p><button class="btn" data-act="exportData">產生備份碼</button> <button class="btn" data-act="copyData">複製</button> <button class="btn" data-act="downloadData">下載備份檔</button><label class="f" for="bk">備份碼</label><textarea id="bk" spellcheck="false" placeholder="按「產生備份碼」，或把備份碼貼在這裡再按匯入"></textarea><label class="f" for="bkf">或選擇備份檔</label><input id="bkf" type="file" accept=".json,application/json,text/plain" onchange="loadBackupFile(this)"><div class="row wrap" style="margin-top:8px"><button class="btn pri" data-act="importData">匯入並覆蓋進度</button></div><div class="res" id="bkmsg" hidden></div></div></details>';
   h+='<details><summary>題庫檢查與新增題目</summary><div>'+vBank()+'</div></details>';
   h+='<details><summary>內容來源與免責聲明</summary><div class="sm"><p>'+esc(D.notes.meta.basis)+'。</p><p>講義與題目為原創整理，不是官方教材、也不是歷屆試題；題型與問法參考官方公告試題的風格。</p><p>'+esc(D.notes.meta.weightNote)+'</p><p>法規、門檻、日期會更新，涉及數字處請對照<a href="https://www.ipas.org.tw/" target="_blank" rel="noopener">官方簡章與公告</a>。本 App 版本：'+esc(D.notes.meta.version)+'，資訊基準日 '+esc(D.notes.meta.asOf)+'。</p></div></details>';
   h+='<button class="btn bad block" data-act="reset" style="margin-top:14px">清除所有學習紀錄</button>';
@@ -1204,18 +1230,46 @@ var A={
   mini2:function(){var a=nv('m2a'),b=nv('m2b'),c=nv('m2c');if(a===null||b===null||c===null){$('#r2').textContent='請輸入三個數字';return;}var g=a-b-c;$('#r2').textContent='效益＝（'+fmt(a)+' － '+fmt(b)+'）－ '+fmt(c)+' ＝ '+fmt(g)+' 元，'+(g>0?'划算':(g===0?'打平':'不划算'));},
   mini3:function(){var p=nv('m3a');if(p===null||p<0||p>100){$('#r3').textContent='請輸入 0～100 的可用性';return;}var h=(100-p)/100*8760;$('#r3').textContent='全年停機約 '+fmt(h)+' 小時（'+fmt(h*60)+' 分鐘）';},
   rmWrong:function(v){delete S.wrong[v];save();render();},
-  exportData:function(){$('#bk').value=JSON.stringify(S);var m=$('#bkmsg');m.hidden=false;m.textContent='已產生備份碼，請複製後存到備忘錄。';},
+  exportData:function(){$('#bk').value=getBackup();var m=$('#bkmsg');m.hidden=false;m.textContent='已產生備份碼（含全部科目），請複製後存到備忘錄。';},
   copyData:function(){
-    var t=$('#bk');if(!t.value)t.value=JSON.stringify(S);var m=$('#bkmsg');m.hidden=false;
+    var t=$('#bk');if(!t.value)t.value=getBackup();var m=$('#bkmsg');m.hidden=false;
     function sel(){t.focus();t.select();m.textContent='請長按選取文字後手動複製。';}
     try{navigator.clipboard.writeText(t.value).then(function(){m.textContent='已複製到剪貼簿。';},sel);}catch(e){sel();}
   },
-  importData:function(){
+  downloadData:function(){
     var m=$('#bkmsg');m.hidden=false;
     try{
-      var o=JSON.parse($('#bk').value);
+      var t=$('#bk');if(!t.value)t.value=getBackup();
+      var d=new Date(),z=function(n){return (n<10?'0':'')+n;};
+      var name='ipas-isec-backup-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.json';
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.value],{type:'application/json'}));a.download=name;
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+      m.textContent='已下載備份檔：'+name+'。若沒有反應，請改用「複製」。';
+    }catch(e){m.textContent='這個瀏覽器無法下載，請改用「複製」。';}
+  },
+  installApp:function(){
+    var p=window.__pwaPrompt;if(!p)return;
+    p.prompt();try{p.userChoice.then(function(){window.__pwaPrompt=null;render();});}catch(e){}
+  },
+  importData:function(){
+    var m=$('#bkmsg');m.hidden=false;
+    if(GUEST){m.textContent='訪客模式不會儲存紀錄，請先在「我的」關閉訪客模式再匯入。';return;}
+    try{
+      var o=JSON.parse($('#bk').value),n=0;
+      if(o&&o.app==='ipas-isec'&&o.data&&typeof o.data==='object'){
+        Object.keys(o.data).forEach(function(k){
+          if(!/^ipas-isec-l\d+-v1$/.test(k))return;
+          var v=o.data[k];if(typeof v!=='string')v=JSON.stringify(v);
+          var q=JSON.parse(v);if(!q||!q.ans||!q.read)return;
+          localStorage.setItem(k,v);n++;
+        });
+        if(!n)throw new Error('x');
+        S=loadState();ui.pq=null;ui.sec=null;ui.exView='menu';render();
+        var m3=$('#bkmsg');if(m3){m3.hidden=false;m3.textContent='匯入完成，已還原 '+n+' 個科目的進度。';var d3=m3.closest('details');if(d3)d3.open=true;}
+        return;
+      }
       if(!o||typeof o!=='object'||!o.ans||!o.read)throw new Error('x');
-      S=fixRd(Object.assign(freshState(),o),o);save();m.textContent='匯入完成。';render();var m2=$('#bkmsg');if(m2){m2.hidden=false;m2.textContent='匯入完成。';var d=m2.closest('details');if(d)d.open=true;}
+      S=fixRd(Object.assign(freshState(),o),o);save();m.textContent='匯入完成（舊版備份，僅目前科目）。';render();var m2=$('#bkmsg');if(m2){m2.hidden=false;m2.textContent='匯入完成（舊版備份，僅目前科目）。';var d=m2.closest('details');if(d)d.open=true;}
     }catch(e){m.textContent='備份碼格式不正確，請確認有完整貼上。';}
   },
   subPick:function(){ui.modal={t:'subj'};render();},
