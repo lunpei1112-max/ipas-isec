@@ -1,0 +1,42 @@
+[
+ {
+  "id": "l11",
+  "level": "初級",
+  "name": "科目一",
+  "full": "初級 科目一：資訊安全管理概論",
+  "key": "ipas-isec-l11-v1",
+  "dir": "l11",
+  "status": "ready",
+  "cases": false
+ },
+ {
+  "id": "l12",
+  "level": "初級",
+  "name": "科目二",
+  "full": "初級 科目二：資訊安全技術概論",
+  "key": "ipas-isec-l12-v1",
+  "dir": "l12",
+  "status": "ready",
+  "cases": false
+ },
+ {
+  "id": "l21",
+  "level": "中級",
+  "name": "科目一",
+  "full": "中級 科目一：資訊安全規劃實務",
+  "key": "ipas-isec-l21-v1",
+  "dir": "l21",
+  "status": "ready",
+  "cases": false
+ },
+ {
+  "id": "l22",
+  "level": "中級",
+  "name": "科目二",
+  "full": "中級 科目二：資訊安全防護實務",
+  "key": "ipas-isec-l22-v1",
+  "dir": "l22",
+  "status": "ready",
+  "cases": false
+ }
+]
