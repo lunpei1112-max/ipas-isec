@@ -468,13 +468,15 @@ body[data-tab="learn"] main,body[data-tab="learn"] main p,body[data-tab="learn"]
 .threat .th-s{font-size:11px;color:var(--muted)}
 .threat.t0{--tc:#FF5A3C}.threat.t1{--tc:#FFB000}.threat.t2{--tc:#FFD23F}.threat.t3{--tc:#B6FF3D}.threat.t4{--tc:#7DFFA8}
 .callout.fix{background:color-mix(in srgb,#FF5A3C 12%,var(--surface));border:1px solid color-mix(in srgb,#FF5A3C 50%,transparent);border-left:6px solid #FF5A3C;color:#FFE3DC}.callout.fix>b{color:#FF9A80}
+.updc{background:#8a5a12;color:#fff}.upd summary{font-weight:600}.upd a,.updi a{color:var(--accent);word-break:break-all}.updi{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}.updi p{margin:0 0 6px}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="display:block;opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v2.6</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="display:block;opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v2.7</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
 
+<script type="application/json" id="inline-updates">{"ver":"v2.7","checked":"2026-12-24","items":[{"id":"E1","type":"勘誤","t":"適任性查核：只有涉及國家機密才辦理","before":"寫成委外都要做適任性查核；查核項目只列洩密、內亂外患、受利誘脅迫。","after":"受託業務涉及國家機密時，執行人員才須接受適任性查核（須載明於契約並取得書面同意）。查核事項另包含刑法妨害電腦使用罪章，以及公務員違反安全保密規定受懲戒或記過以上。","src":[{"n":"全國法規資料庫：資通安全管理法施行細則","u":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030303"}],"date":"2026-01-05 修正","q":["初一 1.2-05","初一 1.2-15","中一 1-1-045","中一 1-1-046"]},{"id":"E2","type":"勘誤","t":"ATT&CK v19：「防禦規避」拆成兩個戰術","before":"Enterprise 14 大戰術，清除日誌屬「防禦規避」。","after":"原 Defense Evasion 拆為 Stealth（TA0005，隱匿）與 Defense Impairment（TA0112，防禦破壞），戰術增為 15 個；清除 Windows／Linux 紀錄列在 T1685.005、T1685.006（Defense Impairment）；T1548 只列在權限提升。舊考題可能仍用「防禦規避」。","src":[{"n":"MITRE ATT&CK：2026 年 4 月更新","u":"https://attack.mitre.org/resources/updates/updates-april-2026/"}],"date":"2026-04-28","q":["中二 1-1-006","中二 1-1-040","中二 2-1-069"]},{"id":"U3","type":"法規／標準更新","t":"資通安全管理法修正施行：適用對象","before":"特定非公務機關寫為關鍵基礎設施提供者、公營事業、政府捐助之財團法人等。","after":"特定非公務機關指關鍵基礎設施提供者、公營事業、特定財團法人，或受政府控制之事業、團體或機構。","src":[{"n":"資通安全管理法","u":"https://laws.gov.taipei/law/LawSearch/LawExport/FL088622?type=0"}],"date":"2025-09-24 修正，2025-12-01 施行","q":["初一 1.2-22"]},{"id":"U4","type":"法規／標準更新","t":"通報應變及演練辦法：通報方式","before":"公務機關「向上級或主管機關」通報。","after":"公務機關知悉後 1 小時內至主管機關指定之系統平臺通報；特定非公務機關依中央目的事業主管機關指定方式通報。時限沒有改變。","src":[{"n":"資通安全事件通報應變及演練辦法","u":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030305"}],"date":"2026-01-05 修正","q":["初一 1.2-02"]},{"id":"U5","type":"法規／標準更新","t":"個資法修正：已公布、尚未施行","before":"未提示修法進度。","after":"個資法 2025-11-11 修正公布，施行日期尚待行政院定。子法草案（例如通知當事人 72 小時、通報門檻）仍在預告階段，尚未定案。","src":[{"n":"個人資料保護委員會籌備處","u":"https://www.pdpc.gov.tw/News_Content/20/1010/"}],"date":"2025-11-11 公布；子法草案 2026-01-22","q":[]},{"id":"U6","type":"法規／標準更新","t":"OWASP Top 10 已有 2025 版","before":"以 2021 版說明。","after":"2025 版：A01 存取控制失效、A02 安全設定錯誤、A03 軟體供應鏈失效、A04 加密失敗、A05 注入、A06 不安全設計、A07 驗證失效、A08 軟體或資料完整性失效、A09 記錄與告警失效、A10 例外狀況處理不當；SSRF 併入 A01。考題若註明 2021 版，仍依 2021 版作答。","src":[{"n":"OWASP Top 10:2025","u":"https://owasp.org/Top10/2025/"}],"date":"2025 版","q":["初二 2-2-35","初二 2-2-44","初二 2-2-58","初二 2-2-59","初二 2-2-76","初二 2-2-77","初二 2-2-96","初二 2-2-60","初二 2-2-61","中二 1-1-012","中二 1-1-013","中二 1-1-014","中二 1-1-023","中二 1-1-028","中二 1-1-036","中二 1-1-037","中二 1-1-059","中二 1-1-060"]},{"id":"U7","type":"法規／標準更新","t":"OWASP LLM Top 10 改為 2026 版","before":"講義列 2025 版排序。","after":"2026 版：01 提示詞注入、02 敏感資訊外洩、03 過度代理、04 供應鏈、05 資料與模型投毒、06 無限制消耗、07 錯誤資訊、08 隱藏脈絡曝露、09 向量與嵌入弱點、10 不當輸出處理。","src":[{"n":"OWASP GenAI LLM Top 10 2026","u":"https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"}],"date":"2026 年 8 月","q":["中一 5-1-003","中一 5-1-025","中一 5-1-033","中二 1-3-040","中二 1-3-045","中二 1-3-067"]},{"id":"U8","type":"法規／標準更新","t":"ISO/IEC 27701:2025 改為獨立標準","before":"27701 是 27001／27002 的延伸（2019 版）。","after":"2025 版起是可獨立實施的隱私資訊管理系統標準。","src":[{"n":"DNV：ISO/IEC 27701:2025","u":"https://www.dnv.com/news/2025/iso-iec-27701-standard-update-release/"}],"date":"2025-10-14","q":["初一 1.1-12","初一 1.1-107","初一 1.1-108","中一 1-1-096","中一 1-1-017"]},{"id":"U9","type":"法規／標準更新","t":"ISO/IEC 27017、27018 有新版","before":"未標版本。","after":"現行為 ISO/IEC 27017:2026、ISO/IEC 27018:2025；本 App 相關題目的用途說明不變。","src":[{"n":"ISO 27017","u":"https://www.iso.org/standard/27017"},{"n":"ISO 27018","u":"https://www.iso.org/standard/27018"}],"date":"27017：2026-07；27018：2025-08","q":["初一 1.1-103","初一 1.1-104","初一 1.1-105","初一 1.1-106","中一 1-1-018"]},{"id":"U10","type":"法規／標準更新","t":"ISO/IEC 27000:2026","before":"27000 是「ISMS 概觀與詞彙」。","after":"第六版改以概觀、概念與關係為主，不再作為詞彙標準。","src":[{"n":"ISO/IEC 27000:2026","u":"https://www.iso.org/standard/27000"}],"date":"2026-07","q":["初一 1.1-17"]},{"id":"U11","type":"法規／標準更新","t":"FIPS 140-2 證書移入歷史清單","before":"寫 FIPS 140-2（或 140-3）。","after":"新系統以 FIPS 140-3 驗證模組為準；140-2 證書自 2026-09-21 後列歷史清單，僅供既有系統使用。","src":[{"n":"NIST CMVP","u":"https://csrc.nist.gov/projects/cryptographic-module-validation-program"}],"date":"2026-09-21","q":[]},{"id":"U12","type":"法規／標準更新","t":"NIST IR 8547 已定案","before":"依媒體報導寫最終版已發布。","after":"NIST 官網確認 IR 8547 於 2026-10-27 發布最終版。","src":[{"n":"NIST IR 8547","u":"https://csrc.nist.gov/pubs/ir/8547/final"}],"date":"2026-10-27","q":["中一 PQ-024"]},{"id":"U13","type":"法規／標準更新","t":"上市上櫃公司資通安全管控指引新版","before":"未收錄新版內容。","after":"新版新增 AI 風險管理（含代理 AI 的權限限制與人工核准）、軟體供應鏈、微分段、EDR、不可變備份等要求（依 iThome 報導）。","src":[{"n":"iThome 報導","u":"https://www.ithome.com.tw/news/181043"}],"date":"2026-11-11（依報導）","q":["中一 1-1-042"]},{"id":"U14","type":"法規／標準更新","t":"CVSS 的 Scope 屬 v3.1","before":"題目未標版本。","after":"Scope 是 CVSS v3.1 的指標；現行最新版為 v4.0。","src":[{"n":"FIRST CVSS v4.0","u":"https://www.first.org/cvss/v4-0/"}],"date":"v4.0","q":["中二 1-1-035"]},{"id":"M15","type":"補充說明","t":"資安法的四個面向","before":"正解寫「管理面、技術面、認知與訓練面」。","after":"條文為管理、技術、認知及訓練四個面向。","src":[{"n":"資通安全管理法第 7 條","u":"https://laws.gov.taipei/law/LawSearch/LawExport/FL088622?type=0"}],"date":"2025-09-24 修正","q":["初一 1.2-01"]},{"id":"M16","type":"補充說明","t":"委外適任性查核的前提","before":"情境未提國家機密。","after":"適任性查核以受託業務涉及國家機密為前提，題幹已補上。","src":[{"n":"資通安全管理法施行細則","u":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030303"}],"date":"2026-01-05 修正","q":["初一 1.2-15","初一 1.2-65"]},{"id":"M17","type":"補充說明","t":"社交工程演練「每半年」的範圍","before":"寫「公務機關每半年辦理 1 次」。","after":"「每半年」是簡化說法：條文規定總統府、國安會及五院直屬機關，每半年對自身及所屬或所監督的公務機關辦理；直轄市、縣（市）政府另依規定辦理。","src":[{"n":"資通安全事件通報應變及演練辦法第 10 條","u":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030305"}],"date":"2026-01-05 修正","q":["初一 1.2-06"]},{"id":"M18","type":"補充說明","t":"雲原生 Top 10 是暫行清單","before":"當作定案清單說明。","after":"OWASP 官方頁面標示為暫行清單、檢討中。","src":[{"n":"OWASP Cloud-Native Top 10","u":"https://owasp.org/projects/cloud-native-application-security-top-10"}],"date":"頁面標示最後更新 2022 年 4 月","q":["初二 4-1-09","初二 4-1-20","初二 4-1-57","初二 4-1-58","初二 4-1-98","初二 4-1-120"]},{"id":"M19","type":"補充說明","t":"考試日期","before":"列 115 年兩次考試日。","after":"115/05/23、115/10/31 兩場已舉行；116 年簡章查核時尚未查到，請以 iPAS 官網公告為準。","src":[{"n":"iPAS 產業人才能力鑑定","u":"https://www.ipas.org.tw/"}],"date":"查核時尚未公告","q":[]}],"same":["資通安全責任等級 A～E 分級","通報與損害控制時限","TLP 2.0","ISO/IEC 27005:2022（新版已提案）","ISO/IEC 27006-1:2024","CNSA 2.0 時程","OWASP API Security Top 10（2023）","OWASP IoT Top 10（2018）","FIPS 203／204／205（206 仍為草案）","NIST SP 800-61 Rev.3、SP 800-63B-4","CISA 零信任成熟度模型 2.0","電子簽章法"],"pend":["證交所重大訊息問答集 115 年 1 月版：資安重大性條文原文未讀到，相關題目維持原則性寫法","NIST IR 8596：只查到初步草案","116 年考試簡章：查核時尚未查到"]}</script>
 <script>
 (function(){
 'use strict';
@@ -529,7 +531,7 @@ function isChosen(q,a,i){return Array.isArray(a)?a.indexOf(i)>=0:a===i;}
 function ansLabel(q){return q.m?q.a.map(function(i){return LTR[i];}).join('、'):LTR[q.a];}
 function ansText(q){return q.m?q.a.map(function(i){return q.o[i];}).join('；'):q.o[q.a];}
 function ctxHtml(q){return (q.ctx?'<div class="ctx"><b>題組情境</b><p>'+md(q.ctx)+'</p></div>':'')+(q.pre?'<pre class="codeb">'+esc(q.pre)+'</pre>':'');}
-function kindChip(q){return (q.m?'<span class="chip warn">複選</span> ':'')+(q.ctx?'<span class="chip">題組</span> ':'');}
+function kindChip(q){return (q.u?updTag():'')+(q.m?'<span class="chip warn">複選</span> ':'')+(q.ctx?'<span class="chip">題組</span> ':'');}
 function validate(){
   var seen={},p=[];
   D.qs.forEach(function(q,i){
@@ -639,6 +641,7 @@ function block(b){
     case 'table':return '<div class="tbl" tabindex="0"><table><thead><tr>'+b.head.map(function(h){return '<th>'+md(h)+'</th>';}).join('')+'</tr></thead><tbody>'+b.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+md(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
     case 'tip':return '<div class="callout tip"><b>重點</b><p>'+md(b.x)+'</p></div>';
     case 'warn':return '<div class="callout warn"><b>時效提醒</b><p>'+md(b.x)+'</p></div>';
+    case 'upd':return updBox(b.ids);
     case 'mem':return '<div class="callout mem"><b>記憶</b><p>'+md(b.x)+'</p></div>';
     case 'ext':return '<div class="callout ext"><b>指引外補充</b><p>'+md(b.x)+'</p></div>';
     case 'fix':return '<div class="callout fix"><b>⚠ 勘誤・與學習指引不同</b><p>'+md(b.x)+'</p></div>';
@@ -788,6 +791,7 @@ function explain(q,p){
   if(q.key)h+='<p class="keyline"><b>關鍵條件</b>題幹中已用螢光標出：「'+esc(q.key)+'」</p>';
   h+=q.wy?whyHtml(q,p):'<p>'+md(q.e)+'</p>';
   if(q.n)h+='<div class="callout warn" style="margin-top:8px"><b>時效備註</b><p>'+esc(q.n)+'</p></div>';
+  if(q.u)h+=updBox(q.u,true);
   h+='<button class="btn" data-act="goNote" data-v="'+q.code+'">回講義：'+esc(secTitle(q.code))+'</button>';
   h+='<p class="src">'+(q.src?esc(q.src)+'。':'')+'原創練習題，對應簡章 '+esc(q.code)+'，非官方試題。</p></div>';
   return h;
@@ -899,7 +903,7 @@ function vReview(){
     var q=qMap[id],a=L.ans[id],ok=okAns(q,a);if(ui.revOnly&&ok)return;
     h+='<div class="rev '+(ok?'ok':'no')+'"><div class="row between"><span class="mono sm">第 '+(i+1)+' 題 · '+q.code+'</span><span class="pill '+(ok?'good':'bad')+'">'+(ok?'答對':(a===undefined?'未作答':'答錯'))+'</span></div>'+ctxHtml(q)+'<p style="margin:6px 0"><b>'+(q.m?'（複選）':'')+esc(q.q)+'</b></p>';
     q.o.forEach(function(o,k){var cls='opt'+(isCorrectOpt(q,k)?' ok':(isChosen(q,a,k)?' no':''));h+='<div class="'+cls+'" style="margin-bottom:6px;min-height:0;padding:8px 12px"><span class="l">'+Lt[k]+'</span><span>'+esc(o)+(isChosen(q,a,k)?'（你的答案）':'')+'</span></div>';});
-    h+='<p class="sm">'+md(q.e)+'</p>'+(q.n?'<p class="sm muted">時效備註：'+esc(q.n)+'</p>':'')+'<button class="btn" data-act="goNote" data-v="'+q.code+'" style="min-height:40px">回講義</button></div>';
+    h+='<p class="sm">'+md(q.e)+'</p>'+(q.n?'<p class="sm muted">時效備註：'+esc(q.n)+'</p>':'')+(q.u?updBox(q.u):'')+'<button class="btn" data-act="goNote" data-v="'+q.code+'" style="min-height:40px">回講義</button></div>';
   });
   return h;
 }
@@ -929,7 +933,7 @@ function vCards(){
   }else{
     h+='<div class="def">'+clozeHtml(c.cloze||c.def,ui.cardOpen)+'</div>'+(ui.cardOpen?'<div class="hint">'+esc(c.term)+'</div>':'<div class="hint">先在心裡回答，再點一下看答案</div>');
   }
-  h+='</button><div class="row"><button class="btn grow" data-act="cardPrev">上一張</button><button class="btn grow" data-act="cardAgain">還不熟</button><button class="btn pri grow" data-act="cardKnown">記住了</button></div>';
+  h+='</button>'+(c.u?(ui.cardOpen?updBox(c.u):'<p>'+updTag()+'</p>'):'')+'<div class="row"><button class="btn grow" data-act="cardPrev">上一張</button><button class="btn grow" data-act="cardAgain">還不熟</button><button class="btn pri grow" data-act="cardKnown">記住了</button></div>';
   return h;
 }
 function vTools(){ return (SUB&&SUB.id==='l12')?vToolsB():vToolsA(); }
@@ -985,6 +989,7 @@ function vAbout(){
   var m=D.notes.meta,h='<button class="btn ghost" data-act="aboutOff" style="margin:0 0 8px -8px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">關於這個 App</h2></div>';
   h+='<div class="hello" style="margin-top:0"><p class="muted">iPAS 資訊安全工程師 初級 備考練習工具<br>個人製作，非官方</p></div>';
   h+='<div class="free"><b>📘 免費分享</b><br>這個 App 完全免費，是為了幫助同樣準備考試的朋友而做，沒有任何商業用途。歡迎個人學習使用與轉傳連結；轉載內容請註明出處。</div>';
+  h+='<div class="callout tip"><b>持續查核</b><p>法規與標準內容查核至 '+UPD.checked+'（'+UPD.ver+'）。做法與改動列在「我的 → 更新對照」。</p></div>';
   h+='<details open><summary>設計初衷</summary><div><p>資安考試最怕的是背完定義，遇到情境題還是不知道怎麼選。這個 App 把每一題都做成小型的「攻防演練」：先看出題幹裡決定答案的條件，再逐一檢查每個誘答選項錯在哪裡。</p><p>也歡迎已經在 SOC、資訊部門工作的朋友拿來溫故知新。</p></div></details>';
   h+='<details><summary>功能一覽</summary><div><ul>'+
     '<li>📖 <b>講義</b>：依評鑑範圍與學習指引整理；指引已過時或有誤之處加上「勘誤」註記；指引沒寫但官方試題已考的主題，用橘色「🔥 指引外新趨勢」標示。</li>'+
@@ -1015,7 +1020,21 @@ window.addEventListener('appinstalled',function(){window.__pwaPrompt=null;});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
 }
+var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
+function updTag(){return '<span class="chip updc">'+UPD.ver+' 已更新</span> ';}
+function updOne(id){var u=UPDBY[id];if(!u)return '';return '<div class="updi"><p><span class="pill">'+esc(u.type)+'</span> <b>'+esc(u.t)+'</b></p><p><b>原本：</b>'+esc(u.before)+'</p><p><b>現在：</b>'+esc(u.after)+'</p><p><b>依據：</b>'+u.src.map(function(s){return '<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>';}).join('、')+'</p><p class="muted">公告／版本日期：'+esc(u.date)+'　查核：'+esc(UPD.checked)+'（'+UPD.ver+'）</p></div>';}
+function updBox(ids,open){return '<details class="upd"'+(open?' open':'')+'><summary>'+updTag()+'看更新對照</summary><div>'+ids.map(updOne).join('')+'</div></details>';}
+function vUpdates(){
+  var h='<button class="btn ghost" data-act="updOff" style="margin:0 0 8px -8px">← 返回我的</button><h2>更新對照（'+UPD.ver+'）</h2>';
+  h+='<div class="callout tip"><b>查核至 '+esc(UPD.checked)+'</b><p>做法：講義、速記卡逐條讀；3,963 題讀過一輪篩出法規與標準相關內容，再回查主管機關或標準組織公告（少數依媒體報導者有註明）。一般觀念題沒有逐題找官方來源。之後若有新公告，仍以官方為準。</p></div>';
+  ['勘誤','法規／標準更新','補充說明'].forEach(function(t){var l=UPD.items.filter(function(u){return u.type===t;});h+='<div class="glabel">'+t+'（'+l.length+'）</div>';
+    l.forEach(function(u){h+='<details class="upd"><summary>'+esc(u.t)+'</summary><div>'+updOne(u.id)+(u.q.length?'<p class="sm muted">相關題號：'+esc(u.q.join('、'))+'</p>':'')+'</div></details>';});});
+  h+='<div class="glabel">查過、沒有變動</div><div class="card"><ul>'+UPD.same.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+  h+='<div class="glabel">待確認（維持原寫法）</div><div class="card"><ul>'+UPD.pend.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+  return h;
+}
 var CHANGELOG=[
+ ['v2.7','2026-12-24',['法規與標準查核更新 19 項（勘誤 2、法規／標準更新 12、補充說明 5），查核至 2026-12-24','新增「更新對照」頁：原本、現在、依據連結與日期','相關題目、講義、速記卡加上「v2.7 已更新」標記']],
  ['v2.6','2026-12-24',['「關於這個 App」最下方新增「完整說明與原始碼」連結；標題旁顯示版本號。']],
  ['v2.5','2026-12-20',['新增 App 圖示（漸層盾牌與鎖），可加到手機主畫面，像一般 App 全螢幕開啟','支援離線：第一次連線載入後，沒有網路也能刷題、看講義與速記卡','「我的」頁新增「安裝到手機」說明，與一鍵安裝按鈕（支援的瀏覽器）','備份功能升級：一次備份與還原四個科目，並可下載備份檔、選檔匯入','網站更新後，下次連線會自動換成新版內容']],
  ['v2.4','2026-12-20',['四個科目的選項長度全面平衡：正解不再明顯比錯誤選項長，無法再靠字數猜答案；約 2,500 題的錯誤選項改為貼近情境的手寫誘答，移除生硬的結尾句','介面改為圓角卡片與按鈕，取代原本的缺角造型','App 標題、各頁標題與重點標題改為粉紅到紫到青的漸層字','題幹字級調整為 16、選項與講義內文為 14，一個畫面可看更多內容','初級與中級共四個科目正式上線，學習紀錄不受影響']],
@@ -1043,10 +1062,12 @@ function vLog(){
 }
 /* ---------- views: me ---------- */
 function vMe(){
+  if(ui.upd)return vUpdates();
   if(ui.about)return vAbout();
   if(ui.log)return vLog();
   var st=stat(),wrongIds=Object.keys(S.wrong).filter(function(id){return qMap[id];}),h='<h2>我的</h2>';
   h+='<button class="item" data-act="aboutOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📖</span><span class="grow"><span class="t">關於這個 App</span><br><span class="s">設計初衷、使用方法、作者與製作說明</span></span><span class="r">›</span></button>';
+  h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（'+UPD.ver+'）</span><br><span class="s">法規與標準改了什麼、依據為何</span></span></button>';
   h+='<button class="item" data-act="logOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📝</span><span class="grow"><span class="t">版本紀錄</span><br><span class="s">目前 '+CHANGELOG[0][0]+'・'+CHANGELOG[0][1]+'，看看每次改了什麼</span></span><span class="r">›</span></button>';
   h+='<div class="card"><div class="row between"><div class="grow"><b>訪客模式</b><div class="sm muted">'+(GUEST?'目前開啟中：不儲存任何紀錄，關閉頁面即清空。':'開啟後不儲存任何資料，關閉頁面就全部清空。')+'</div></div><button class="btn '+(GUEST?'pri':'')+'" data-act="'+(GUEST?'guestOff':'guestOn')+'">'+(GUEST?'關閉':'開啟')+'</button></div><details style="margin-top:8px"><summary>隱私與資料說明</summary><div class="sm"><p>沒有登入、帳號或密碼，也不蒐集個人資料、不使用 Cookie 或追蹤工具。</p><p>答題紀錄、錯題與進度只存在你自己這支裝置的瀏覽器裡，不會傳到任何地方；換裝置需自行匯出備份碼。要清除，到本頁最下方「清除所有學習紀錄」。</p><p>想一開始就進入訪客模式，可在網址最後加上 #guest。</p></div></details></div>';
   h+='<div class="stats"><div class="stat"><b>'+st.done+'/'+st.n+'</b><span>已答題數</span></div><div class="stat"><b>'+(st.done?pct(st.good,st.done)+'%':'–')+'</b><span>最近答對率</span></div><div class="stat"><b>'+wrongIds.length+'</b><span>錯題本</span></div></div>';
@@ -1150,7 +1171,7 @@ function calcPad(act){
   return '<div class="pad">'+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+'].map(function(k){var cls=/[÷×−+]/.test(k)?'op':'';return '<button class="'+cls+'" data-act="'+act+'" data-v="'+k+'">'+k+'</button>';}).join('')+'<button class="eq" data-act="'+act+'" data-v="=" style="grid-column:1/-1">＝</button></div>';
 }
 var A={
-  tab:function(v){if(v!=='me'){ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
+  tab:function(v){if(v!=='me'){ui.upd=false;ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
   openSec:function(v){ui.sec=v;ui.tab='learn';ui.top=true;if(v!=='INFO'){S.lastSec=v;save();}render();},
   backSec:function(){ui.sec=null;ui.top=true;render();},
   goNote:function(v){ui.pq=ui.pq;var ok=D.notes.sections.some(function(s){return s.id===v;});if(ok){ui.sec=v;}ui.tab='learn';ui.top=true;render();},
@@ -1165,9 +1186,11 @@ var A={
   guestOn:function(){ui.modal={t:'confirm',x:'開啟訪客模式？',sub:'開啟後不會儲存任何資料，關閉頁面就全部清空。你原本儲存的進度不會被刪除，也不會顯示；關閉訪客模式後就會恢復。',ok:'開啟',act:'guestOnYes'};render();},
   guestOnYes:function(){GUEST=true;S=freshState();ui.modal=null;ui.pq=null;ui.sec=null;ui.exView='menu';ui.tab='today';ui.top=true;render();},
   guestOff:function(){GUEST=false;S=loadState();ui.pq=null;ui.sec=null;ui.exView='menu';ui.modal=null;ui.tab='today';ui.top=true;render();},
-  aboutOn:function(){ui.about=true;ui.tab='me';ui.top=true;render();},
+  updOn:function(){ui.upd=true;ui.about=false;ui.log=false;ui.tab='me';ui.top=true;render();},
+  updOff:function(){ui.upd=false;ui.top=true;render();},
+  aboutOn:function(){ui.upd=false;ui.about=true;ui.tab='me';ui.top=true;render();},
   aboutOff:function(){ui.about=false;ui.top=true;render();},
-  logOn:function(){ui.log=true;ui.about=false;ui.tab='me';ui.top=true;render();},
+  logOn:function(){ui.upd=false;ui.log=true;ui.about=false;ui.tab='me';ui.top=true;render();},
   logOff:function(){ui.log=false;ui.top=true;render();},
   tn:function(v){ui.tn=+v;render();},
   startType:function(v){var f={N:function(q){return q.k==='N';},M:function(q){return !!q.m;},G:function(q){return !!q.g;},C:function(q){return q.k==='C';}}[v],nm={N:'計算題練習',M:'複選題練習',G:'題組題練習',C:'排除題練習'}[v];var n=ui.tn==null?10:ui.tn;
