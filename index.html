@@ -470,7 +470,7 @@ body[data-tab="learn"] main,body[data-tab="learn"] main p,body[data-tab="learn"]
 .callout.fix{background:color-mix(in srgb,#FF5A3C 12%,var(--surface));border:1px solid color-mix(in srgb,#FF5A3C 50%,transparent);border-left:6px solid #FF5A3C;color:#FFE3DC}.callout.fix>b{color:#FF9A80}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰</h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="display:block;opacity:.7;font-size:11px;line-height:1.3;font-weight:400">v2.6</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -995,6 +995,7 @@ function vAbout(){
   h+='<details><summary>內容來源與命題原則</summary><div><p>'+esc(m.basis)+'。</p><p>題目為原創，只參考官方公告試題的題型結構、語氣與各章節出題比例，<b>不複製或改寫官方及他人題目</b>；並以程式比對與官方公告試題的文字重疊程度，過高者重新命題。</p><p>製作過程由作者主導需求與審閱，Claude（Anthropic 的 AI 助理）協助整理資料、撰寫程式與初稿。法規與標準會更新，涉及數字與日期處請以官方公告為準。</p></div></details>';
   h+='<details class="card"><summary><b>版本紀錄</b>（目前 '+CHANGELOG[0][0]+'）</summary>'+CHANGELOG.map(function(v){return '<p style="margin:10px 0 4px"><b>'+v[0]+'</b>　'+v[1]+'</p><ul style="margin:0;padding-left:20px">'+v[2].map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';}).join('')+'<p class="muted sm">每次更新都會記錄在這裡，同步寫在 GitHub 頁面的 README。</p></details>';
   h+='<details><summary>隱私與免責聲明</summary><div><ul><li>沒有登入、帳號或密碼，不蒐集個人資料，不使用 Cookie 或追蹤工具。</li><li>答題紀錄與進度只存在你自己的瀏覽器裡；開啟「訪客模式」則不儲存任何資料。</li><li>本 App 不是 iPAS 或任何主管機關的官方產品，內容不保證與實際考題一致，也不保證考試結果。</li></ul></div></details>';
+  h+='<p style="text-align:center;margin:18px 0 6px"><a href="https://github.com/lunpei1112-max/ipas-isec#readme" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:underline">完整說明與原始碼</a></p>';
   return h;
 }
 
@@ -1015,6 +1016,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
 }
 var CHANGELOG=[
+ ['v2.6','2026-12-24',['「關於這個 App」最下方新增「完整說明與原始碼」連結；標題旁顯示版本號。']],
  ['v2.5','2026-12-20',['新增 App 圖示（漸層盾牌與鎖），可加到手機主畫面，像一般 App 全螢幕開啟','支援離線：第一次連線載入後，沒有網路也能刷題、看講義與速記卡','「我的」頁新增「安裝到手機」說明，與一鍵安裝按鈕（支援的瀏覽器）','備份功能升級：一次備份與還原四個科目，並可下載備份檔、選檔匯入','網站更新後，下次連線會自動換成新版內容']],
  ['v2.4','2026-12-20',['四個科目的選項長度全面平衡：正解不再明顯比錯誤選項長，無法再靠字數猜答案；約 2,500 題的錯誤選項改為貼近情境的手寫誘答，移除生硬的結尾句','介面改為圓角卡片與按鈕，取代原本的缺角造型','App 標題、各頁標題與重點標題改為粉紅到紫到青的漸層字','題幹字級調整為 16、選項與講義內文為 14，一個畫面可看更多內容','初級與中級共四個科目正式上線，學習紀錄不受影響']],
  ['v2.3','2026-12-20',['「中級」新增科目二「資訊安全防護實務」（預覽版）：講義 11 個主題，含 AI 時代攻擊與防護','新增「近期資安事件與講義對照」單元：SharePoint ToolShell、Salesloft Drift、Shai-Hulud、React2Shell、MCP 與 AI 代理攻擊等，均標註發生時間與查證日期','題庫 981 題，含單選、複選與情境題組（約 33% 為難題）；模擬考 40 題、90 分鐘、70 分及格','科目一與初級學習紀錄不受影響']],
