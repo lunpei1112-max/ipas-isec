@@ -1,5 +1,5 @@
 /* 攻防戰 離線快取：網路優先，離線時改用上次存下的內容 */
-var VER = 'v2.8';
+var VER = 'v2.9';
 var CACHE = 'ipas-isec-' + VER;
 var CORE = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg',
@@ -23,9 +23,15 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(
-    caches.keys().then(function (ks) {
-      return Promise.all(ks.filter(function (k) { return k.indexOf('ipas-isec-') === 0 && k !== CACHE; })
-        .map(function (k) { return caches.delete(k); }));
+    /* 新版檔案全部備妥才刪舊備份 */
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(CORE.map(function (u) { return c.match(u); }));
+    }).then(function (hit) {
+      if (!hit.every(Boolean)) return;
+      return caches.keys().then(function (ks) {
+        return Promise.all(ks.filter(function (k) { return k.indexOf('ipas-isec-') === 0 && k !== CACHE; })
+          .map(function (k) { return caches.delete(k); }));
+      });
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -40,7 +46,8 @@ self.addEventListener('fetch', function (e) {
       if (r && r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
       return r;
     }).catch(function () {
-      return caches.match(req, { ignoreSearch: true }).then(function (m) {
+      return caches.open(CACHE).then(function (c) { return c.match(req, { ignoreSearch: true }); })
+        .then(function (m) { return m || caches.match(req, { ignoreSearch: true }); }).then(function (m) {
         return m || (req.mode === 'navigate' ? caches.match('index.html') : Response.error());
       });
     })
