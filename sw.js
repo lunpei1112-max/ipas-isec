@@ -1,5 +1,5 @@
 /* 攻防戰 離線快取：網路優先，離線時改用上次存下的內容 */
-var VER = 'v2.7';
+var VER = 'v2.8';
 var CACHE = 'ipas-isec-' + VER;
 var CORE = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg',
@@ -34,9 +34,9 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.searchParams.has('upd')) return;
   e.respondWith(
-    fetch(req).then(function (r) {
+    fetch(req, { cache: 'no-cache' }).then(function (r) {
       if (r && r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
       return r;
     }).catch(function () {
