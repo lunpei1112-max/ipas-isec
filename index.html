@@ -472,7 +472,7 @@ body[data-tab="learn"] main,body[data-tab="learn"] main p,body[data-tab="learn"]
 .updc{background:#8a5a12;color:#fff}.upd summary{font-weight:600}.upd a,.updi a{color:var(--accent);word-break:break-all}.updi{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}.updi p{margin:0 0 6px}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="font-size:11px;font-weight:400;margin-left:6px;white-space:nowrap">v2.9</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="font-size:11px;font-weight:400;margin-left:6px;white-space:nowrap">v2.10</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -1044,6 +1044,7 @@ function vUpdates(){
   return h;
 }
 var CHANGELOG=[
+ ['v2.10','2026-12-27',['每累積作答 100 題，首頁提醒備份','匯入會覆蓋現有紀錄時，先詢問確認']],
  ['v2.9','2026-12-27',['標題旁直接顯示版本號','網路不穩抓不到資料時，會自動重試，並提供「重新載入」按鈕','離線備份沒抓齊時，保留上一版備份']],
  ['v2.8','2026-12-27',['新增更新提示：改版後第一次開啟，會告訴你改了什麼','使用中若線上有更新版，會出現「點此更新」','更新不會清掉你的學習紀錄']],
  ['v2.7','2026-12-24',['法規與標準查核更新 19 項（勘誤 2、法規／標準更新 12、補充說明 5），查核至 2026-12-24','新增「更新對照」頁：原本、現在、依據連結與日期','相關題目、講義、速記卡加上「v2.7 已更新」標記']],
@@ -1165,10 +1166,23 @@ function render(){
   if(timerId){clearInterval(timerId);timerId=null;}
   var v={today:vToday,learn:vLearn,practice:vPractice,exam:vExam,cards:vCards,me:vMe}[ui.tab];
   var scrollY=window.scrollY;
-  $('#main').innerHTML=(GUEST?'<div class="guestbar">訪客模式：不儲存任何紀錄，關閉頁面即全部清空。</div>':'')+v();
+  $('#main').innerHTML=(GUEST?'<div class="guestbar">訪客模式：不儲存任何紀錄，關閉頁面即全部清空。</div>':'')+bkCard()+v();
   document.body.setAttribute('data-tab',ui.tab);renderTabs();renderModal();tint();
   if(ui.top){window.scrollTo(0,0);ui.top=false;}else{window.scrollTo(0,scrollY);}
   if(ui.tab==='exam'&&ui.exView==='run'&&S.exam&&S.exam.limit){tickTimer();timerId=setInterval(tickTimer,1000);}
+}
+/* ---------- 備份提醒 ---------- */
+var REMKEY='ipas-isec-remind',BKEVERY=100;
+function subState(k){if(k===KEY)return S;try{var r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
+function hasData(s){return !!s&&(Object.keys(s.ans||{}).length>0||Object.keys(s.read||{}).length>0||Object.keys(s.cards||{}).length>0);}
+function answered(){var n=0;SUBS.forEach(function(x){var s=x.key&&subState(x.key);if(s)Object.keys(s.ans||{}).forEach(function(id){var a=s.ans[id];n+=(a.c||0)+(a.w||0);});});return n;}
+function remindDone(){if(GUEST)return;try{localStorage.setItem(REMKEY,String(answered()));}catch(e){}}
+function bkCard(){
+  if(GUEST||ui.tab!=='today')return '';
+  var b=0;try{b=parseInt(localStorage.getItem(REMKEY),10)||0;}catch(e){return '';}
+  var n=answered();if(n<b){remindDone();return '';}
+  if(n-b<BKEVERY)return '';
+  return '<div class="card" id="bkremind"><b>💾 記得備份</b><p class="sm muted">上次備份或略過後，又作答了 '+(n-b)+' 題。存一份備份碼比較安心。</p><button class="btn pri" data-act="bkGo">去備份</button> <button class="btn" data-act="bkLater">下次再說</button></div>';
 }
 function go(tab,extra){ui.tab=tab;Object.assign(ui,extra||{});ui.top=true;render();}
 
@@ -1267,16 +1281,18 @@ var A={
   mini2:function(){var a=nv('m2a'),b=nv('m2b'),c=nv('m2c');if(a===null||b===null||c===null){$('#r2').textContent='請輸入三個數字';return;}var g=a-b-c;$('#r2').textContent='效益＝（'+fmt(a)+' － '+fmt(b)+'）－ '+fmt(c)+' ＝ '+fmt(g)+' 元，'+(g>0?'划算':(g===0?'打平':'不划算'));},
   mini3:function(){var p=nv('m3a');if(p===null||p<0||p>100){$('#r3').textContent='請輸入 0～100 的可用性';return;}var h=(100-p)/100*8760;$('#r3').textContent='全年停機約 '+fmt(h)+' 小時（'+fmt(h*60)+' 分鐘）';},
   rmWrong:function(v){delete S.wrong[v];save();render();},
-  exportData:function(){$('#bk').value=getBackup();var m=$('#bkmsg');m.hidden=false;m.textContent='已產生備份碼（含全部科目），請複製後存到備忘錄。';},
+  bkGo:function(){go('me');var t=$('#bk');if(t){var d=t.closest('details');if(d){d.open=true;d.scrollIntoView();}}},
+  bkLater:function(){remindDone();render();},
+  exportData:function(){$('#bk').value=getBackup();remindDone();var m=$('#bkmsg');m.hidden=false;m.textContent='已產生備份碼（含全部科目），請複製後存到備忘錄。';},
   copyData:function(){
-    var t=$('#bk');if(!t.value)t.value=getBackup();var m=$('#bkmsg');m.hidden=false;
+    var t=$('#bk');if(!t.value){t.value=getBackup();remindDone();}var m=$('#bkmsg');m.hidden=false;
     function sel(){t.focus();t.select();m.textContent='請長按選取文字後手動複製。';}
     try{navigator.clipboard.writeText(t.value).then(function(){m.textContent='已複製到剪貼簿。';},sel);}catch(e){sel();}
   },
   downloadData:function(){
     var m=$('#bkmsg');m.hidden=false;
     try{
-      var t=$('#bk');if(!t.value)t.value=getBackup();
+      var t=$('#bk');if(!t.value)t.value=getBackup();remindDone();
       var d=new Date(),z=function(n){return (n<10?'0':'')+n;};
       var name='ipas-isec-backup-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.json';
       var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.value],{type:'application/json'}));a.download=name;
@@ -1294,6 +1310,8 @@ var A={
     try{
       var o=JSON.parse($('#bk').value),n=0;
       if(o&&o.app==='ipas-isec'&&o.data&&typeof o.data==='object'){
+        var ks=Object.keys(o.data).filter(function(k){return /^ipas-isec-l\d+-v1$/.test(k);});
+        if(ks.some(function(k){return hasData(subState(k));})&&!window.confirm('匯入會覆蓋備份碼內 '+ks.length+' 個科目目前的紀錄，確定匯入嗎？')){m.textContent='已取消匯入。';return;}
         Object.keys(o.data).forEach(function(k){
           if(!/^ipas-isec-l\d+-v1$/.test(k))return;
           var v=o.data[k];if(typeof v!=='string')v=JSON.stringify(v);
@@ -1354,7 +1372,7 @@ loadJSON('subjects').then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v2.9",CHECKED="2026-12-24",NOTES=["標題旁直接顯示版本號", "網路不穩抓不到資料時，會自動重試，並提供「重新載入」按鈕", "離線備份沒抓齊時，保留上一版備份"],KEY="ipas-isec-seen";
+var CUR="v2.10",CHECKED="2026-12-24",NOTES=["每累積作答 100 題，首頁提醒備份", "匯入會覆蓋現有紀錄時，先詢問確認", "更新不會清掉你的學習紀錄"],KEY="ipas-isec-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
