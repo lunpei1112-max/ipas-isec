@@ -1,5 +1,5 @@
 /* 攻防戰 離線快取：網路優先，離線時改用上次存下的內容 */
-var VER = 'v2.18';
+var VER = 'v2.19';
 var CACHE = 'ipas-isec-' + VER;
 var CORE = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg',
