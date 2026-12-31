@@ -474,7 +474,12 @@ body[data-tab="learn"] main,body[data-tab="learn"] main p,body[data-tab="learn"]
 .aboutbtn{background:transparent;color:var(--hd-ink);-webkit-text-fill-color:currentColor;border:1px solid color-mix(in srgb,var(--hd-ink) 45%,transparent);border-radius:99px;padding:2px 6px;font-family:inherit;font-size:12px;font-weight:400;min-height:28px;white-space:nowrap;cursor:pointer}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="font-size:11px;font-weight:400;margin-left:6px;white-space:nowrap">v2.11</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<style>html.big main{zoom:1.25}html.big .mask>*{zoom:1.2}html.big .tabs button{font-size:13px}
+.fbbtn,.hibtn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+a.btn.fbbtn{margin-top:10px;background:#c62828;border:2px solid #c62828;color:#fff;-webkit-text-fill-color:#fff;font-weight:700;font-size:17px;min-height:54px;line-height:1.4;padding:13px 12px}
+a.btn.hibtn{margin-top:10px;background:#14603f;border:2px solid #2e8b63;color:#fff;-webkit-text-fill-color:#fff;font-weight:700;font-size:16px;min-height:48px;line-height:1.4;padding:11px 12px}
+#fontbtn[aria-pressed="true"]{font-weight:700;border-width:2px}</style>
+<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="font-size:11px;font-weight:400;margin-left:6px;white-space:nowrap">v2.13</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button> <button type="button" class="aboutbtn" id="fontbtn" data-act="big" aria-pressed="false">大字</button></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -678,7 +683,7 @@ function vLearn(){
     list.forEach(function(s){
       var sx=s.id==='INFO'?null:stat(s.id),r='';
       if(sx)r=sx.n+' 題'+(sx.done?' · '+pct(sx.good,sx.done)+'%':'');
-      h+='<button class="item" data-act="openSec" data-v="'+s.id+'">'+(s.id==='INFO'?'<span class="chip">INFO</span>':'<span class="chip">'+s.id+'</span>')+'<span class="grow"><span class="t">'+esc(s.title)+'</span><br><span class="s">'+esc(s.blurb||'')+'</span></span><span class="r">'+(S.read[s.id]?'<span class="pill good">已讀</span><br>':'')+r+'</span></button>';
+      h+='<button class="item" data-act="openSec" data-v="'+s.id+'">'+(s.id==='INFO'?'<span class="chip">INFO</span>':'<span class="chip">'+s.id+'</span>')+'<span class="grow"><span class="t">'+esc(s.title)+'</span><br><span class="s">'+esc(s.blurb||'')+'</span>'+(s.nw?'<br><span class="pill">🆕 '+esc(s.nw)+'</span>':'')+'</span><span class="r">'+(S.read[s.id]?'<span class="pill good">已讀</span><br>':'')+r+'</span></button>';
     });
     h+='</div>';
   });
@@ -797,15 +802,27 @@ function whyHtml(q,p){
     h+='<div class="wi'+(c?' ok':'')+(me&&!c?' me':'')+'"><span class="l">'+LTR[i]+'</span><div>'+(c?'<span class="tg ok">正解</span>':(w?'<span class="tg">'+esc(w[0])+'</span>':''))+(me&&!c?'<span class="tg mine">你的選擇</span>':'')+'<p>'+(c?md(q.e):esc(w?w[1]:''))+'</p></div></div>';});
   return h+'</div>';
 }
+/* 大字：只記在使用者自己的裝置 */
+var BIGKEY='ipas-isec-big',BIG=false;try{BIG=localStorage.getItem(BIGKEY)==='1';}catch(e){}
+function applyBig(){document.documentElement.classList.toggle('big',BIG);var b=document.getElementById('fontbtn');if(b){b.setAttribute('aria-pressed',String(BIG));b.textContent=BIG?'大字 ✓':'大字';}}
+applyBig();
+/* 匿名回饋（Google 表單，不收姓名、email） */
+var FB_BASE='https://docs.google.com/forms/d/e/1FAIpQLScvRfobj5XG86tKzSLJpCK5T61FnH825YYBEEVo-dD3Zdcgsw/viewform?usp=pp_url';
+function fbUrl(){return FB_BASE+'&entry.33860576='+encodeURIComponent(CHANGELOG[0][0]);}
+function hiBtn(){return '<a class="btn block hibtn" href="'+fbUrl()+'&entry.878197152='+encodeURIComponent('👋 這個 App 我有在用')+'" target="_blank" rel="noopener noreferrer">👋 這個 App 我有在用</a><p class="muted sm" style="margin:4px 0 0;text-align:center">跟作者打聲招呼：表單打開後按「提交」就好，不收姓名、email。</p>';}
+function fbBtn(q){return '<a class="btn block fbbtn" href="'+fbUrl()+'&entry.207764507='+encodeURIComponent((SUB?SUB.level+SUB.name+' ':'')+'題號 '+q.id+'：')+'" target="_blank" rel="noopener noreferrer">💬 這題有問題？匿名回饋</a><p class="muted sm" style="margin:4px 0 10px;text-align:center">題號 '+esc(q.id)+' 會自動帶入，不收姓名、email。</p>';}
+function fbAllBtn(){return '<a class="btn block fbbtn" href="'+fbUrl()+'" target="_blank" rel="noopener noreferrer">💬 匿名意見回饋</a><p class="muted sm" style="margin:4px 0 0;text-align:center">看不懂、找不到、覺得有錯都歡迎告訴作者。</p>';}
+function refBox(q){var r=q.ref;if(!r)return '';return '<div class="callout tip" style="margin-top:8px;overflow-wrap:anywhere"><b>查核紀錄　'+r.d+'</b><p><a href="'+esc(r.u)+'" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">'+esc(r.n)+'</a><br>'+(r.en?'原文（英文）：':'原文：')+'「'+esc(r.t)+'」</p></div>';}
 function explain(q,p){
   var ok=okAns(q,p);
   var h='<div class="explain"><p class="v '+(ok?'ok':'no')+'">'+(ok?'✔ 已防禦｜答對了':'✖ 遭入侵｜答錯了，正確答案是 '+ansLabel(q))+'</p>';
   if(q.key)h+='<p class="keyline"><b>關鍵條件</b>題幹中已用螢光標出：「'+esc(q.key)+'」</p>';
   h+=q.wy?whyHtml(q,p):'<p>'+md(q.e)+'</p>';
   if(q.n)h+='<div class="callout warn" style="margin-top:8px"><b>時效備註</b><p>'+esc(q.n)+'</p></div>';
+  h+=refBox(q);
   if(q.u)h+=updBox(q.u,true);
   h+='<button class="btn" data-act="goNote" data-v="'+q.code+'">回講義：'+esc(secTitle(q.code))+'</button>';
-  h+='<p class="src">'+(q.src?esc(q.src)+'。':'')+'原創練習題，對應簡章 '+esc(q.code)+'，非官方試題。</p></div>';
+  h+='<p class="src">'+(q.src?esc(q.src)+'。':'')+'原創練習題，對應簡章 '+esc(q.code)+'，非官方試題。</p>'+fbBtn(q)+'</div>';
   return h;
 }
 function vCase(){
@@ -915,7 +932,7 @@ function vReview(){
     var q=qMap[id],a=L.ans[id],ok=okAns(q,a);if(ui.revOnly&&ok)return;
     h+='<div class="rev '+(ok?'ok':'no')+'"><div class="row between"><span class="mono sm">第 '+(i+1)+' 題 · '+q.code+'</span><span class="pill '+(ok?'good':'bad')+'">'+(ok?'答對':(a===undefined?'未作答':'答錯'))+'</span></div>'+ctxHtml(q)+'<p style="margin:6px 0"><b>'+(q.m?'（複選）':'')+esc(q.q)+'</b></p>';
     q.o.forEach(function(o,k){var cls='opt'+(isCorrectOpt(q,k)?' ok':(isChosen(q,a,k)?' no':''));h+='<div class="'+cls+'" style="margin-bottom:6px;min-height:0;padding:8px 12px"><span class="l">'+Lt[k]+'</span><span>'+esc(o)+(isChosen(q,a,k)?'（你的答案）':'')+'</span></div>';});
-    h+='<p class="sm">'+md(q.e)+'</p>'+(q.n?'<p class="sm muted">時效備註：'+esc(q.n)+'</p>':'')+(q.u?updBox(q.u):'')+'<button class="btn" data-act="goNote" data-v="'+q.code+'" style="min-height:40px">回講義</button></div>';
+    h+='<p class="sm">'+md(q.e)+'</p>'+(q.n?'<p class="sm muted">時效備註：'+esc(q.n)+'</p>':'')+refBox(q)+(q.u?updBox(q.u):'')+'<button class="btn" data-act="goNote" data-v="'+q.code+'" style="min-height:40px">回講義</button>'+fbBtn(q)+'</div>';
   });
   return h;
 }
@@ -1001,17 +1018,18 @@ function vAbout(){
   var m=D.notes.meta,h='<button class="btn ghost" data-act="aboutOff" style="margin:0 0 8px -8px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">關於這個 App</h2></div>';
   h+='<div class="hello" style="margin-top:0"><p class="muted">iPAS 資訊安全工程師 初級、中級 備考練習工具<br>個人製作，非官方</p></div>';
   h+='<div class="free"><b>📘 免費分享</b><br>這個 App 完全免費，是為了幫助同樣準備考試的朋友而做，沒有任何商業用途。歡迎個人學習使用與轉傳連結；轉載內容請註明出處。</div>';
+  h+=fbAllBtn()+hiBtn();
   h+='<div class="callout tip"><b>持續查核</b><p>法規與標準內容查核至 '+UPD.checked+'（'+UPD.ver+'）。做法與改動列在「我的 → 更新對照」。</p></div>';
   h+='<details open><summary>設計初衷</summary><div><p>資安考試最怕的是背完定義，遇到情境題還是不知道怎麼選。這個 App 把每一題都做成小型的「攻防演練」：先看出題幹裡決定答案的條件，再逐一檢查每個誘答選項錯在哪裡。</p><p>也歡迎已經在 SOC、資訊部門工作的朋友拿來溫故知新。</p></div></details>';
   h+='<details><summary>功能一覽</summary><div><ul>'+
     '<li>📖 <b>講義</b>：依評鑑範圍與學習指引整理；指引已過時或有誤之處加上「勘誤」註記；指引沒寫但官方試題已考的主題，用橘色「🔥 指引外新趨勢」標示。</li>'+
     '<li>✍️ <b>刷題</b>：隨機、依主題、依題型、錯題重練；每題標出關鍵條件，並說明每個錯誤選項錯在哪。</li>'+
-    '<li>⏱️ <b>模擬考</b>：正式版 50 題 '+examCfg().min+' 分鐘，依評鑑內容占比抽題，難題約四成。</li>'+
+    '<li>⏱️ <b>模擬考</b>：正式版 50 題 '+examCfg().min+' 分鐘，依主題比例抽題，難題約四成。</li>'+
     '<li>🃏 <b>速記卡</b>：名詞卡與填空回想。</li>'+
     '<li>🧮 <b>計算機與快速試算</b>：依科目提供不同的速查表與試算工具。</li></ul></div></details>';
   h+='<details><summary>內容來源與命題原則</summary><div><p>'+esc(m.basis)+'。</p><p>題目為原創，只參考官方公告試題的題型結構、語氣與各章節出題比例，<b>不複製或改寫官方及他人題目</b>；並以程式比對與官方公告試題的文字重疊程度，過高者重新命題。</p><p>製作過程由作者主導需求與審閱，Claude（Anthropic 的 AI 助理）協助整理資料、撰寫程式與初稿。法規與標準會更新，涉及數字與日期處請以官方公告為準。</p></div></details>';
   h+='<details class="card"><summary><b>版本紀錄</b>（目前 '+CHANGELOG[0][0]+'）</summary>'+CHANGELOG.map(function(v){return '<p style="margin:10px 0 4px"><b>'+v[0]+'</b>　'+v[1]+'</p><ul style="margin:0;padding-left:20px">'+v[2].map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';}).join('')+'<p class="muted sm">每次更新都會記錄在這裡，同步寫在 GitHub 頁面的 README。</p></details>';
-  h+='<details><summary>隱私與免責聲明</summary><div><ul><li>沒有登入、帳號或密碼，不蒐集個人資料，不使用 Cookie 或追蹤工具。</li><li>答題紀錄與進度只存在你自己的瀏覽器裡；開啟「訪客模式」則不儲存任何資料。</li><li>本 App 不是 iPAS 或任何主管機關的官方產品，內容不保證與實際考題一致，也不保證考試結果。</li></ul></div></details>';
+  h+='<details><summary>隱私與免責聲明</summary><div><ul><li>沒有登入、帳號或密碼，不蒐集個人資料，不使用 Cookie 或追蹤工具。</li><li>「意見回饋」與「我有在用」會開啟 Google 表單，不收姓名、email，要按提交才會送出。</li><li>答題紀錄與進度只存在你自己的瀏覽器裡；開啟「訪客模式」則不儲存任何資料。</li><li>本 App 不是 iPAS 或任何主管機關的官方產品，內容不保證與實際考題一致，也不保證考試結果。</li></ul></div></details>';
   h+='<p style="text-align:center;margin:18px 0 6px"><a href="https://github.com/lunpei1112-max/ipas-isec#readme" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:underline">完整說明與原始碼</a></p>';
   return h;
 }
@@ -1036,16 +1054,21 @@ var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY=
 function updTag(){return '<span class="chip updc">'+UPD.ver+' 已更新</span> ';}
 function updOne(id){var u=UPDBY[id];if(!u)return '';return '<div class="updi"><p><span class="pill">'+esc(u.type)+'</span> <b>'+esc(u.t)+'</b></p><p><b>原本：</b>'+esc(u.before)+'</p><p><b>現在：</b>'+esc(u.after)+'</p><p><b>依據：</b>'+u.src.map(function(s){return '<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>';}).join('、')+'</p><p class="muted">公告／版本日期：'+esc(u.date)+'　查核：'+esc(UPD.checked)+'（'+UPD.ver+'）</p></div>';}
 function updBox(ids,open){return '<details class="upd"'+(open?' open':'')+'><summary>'+updTag()+'看更新對照</summary><div>'+ids.map(updOne).join('')+'</div></details>';}
+var REFS=[{"n": "NIST SP 800-190 §4.4.4", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "Existing host-based intrusion detection processes and tools are often unable to detect and prevent attacks within containers", "en": true, "q": ["初級科目二 2-1-101"]}, {"n": "NIST SP 800-190 §4.4.4", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "This approach isolates writes to specifically defined directories", "en": true, "q": ["初級科目二 2-1-102"]}, {"n": "NIST SP 800-190 §4.1.4", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "Secrets should be stored outside of images and provided dynamically at runtime as needed.", "en": true, "q": ["初級科目二 2-1-103"]}, {"n": "NIST SP 800-190 §4.4.5", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "All container creation should be associated with individual user identities and logged", "en": true, "q": ["初級科目二 2-1-104"]}, {"n": "NIST SP 800-190 §3.5.2", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "the level of isolation provided by container runtimes is not as high as that provided by hypervisors.", "en": true, "q": ["初級科目二 2-1-105"]}, {"n": "NIST SP 800-190 §4.1.2", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "images should be configured to run as non-privileged users.", "en": true, "q": ["初級科目二 2-1-106"]}, {"n": "NIST SP 800-190 §4.5.1", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "Whenever possible, organizations should use these minimalistic OSs to reduce their attack surfaces", "en": true, "q": ["初級科目二 2-1-107"]}, {"n": "NIST SP 800-190 §4.4.2", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "Organizations should control the egress network traffic sent by containers.", "en": true, "q": ["初級科目二 2-1-108"]}, {"n": "NIST SP 800-190 §4.2.2", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "operational practices should emphasize accessing images using immutable names that specify discrete versions", "en": true, "q": ["初級科目二 2-1-109"]}, {"n": "NIST SP 800-190 §4.5.5", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "Very rarely should containers mount local file systems on a host.", "en": true, "q": ["初級科目二 2-1-110"]}, {"n": "NIST SP 800-190 §4.2.1", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "t": "only connect to registries over encrypted channels.", "en": true, "q": ["初級科目二 2-1-112"]}, {"n": "NIST SP 800-40r4 §2.1", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf", "t": "Avoid: Ensure that the risk does not occur by eliminating the attack surface", "en": true, "q": ["初級科目二 3-1-99"]}, {"n": "NIST SP 800-40r4 §3.5.3", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf", "t": "Mitigations may require deactivating system functionality or isolating an asset", "en": true, "q": ["初級科目二 3-1-100"]}, {"n": "NIST SP 800-40r4 §2.1", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf", "t": "Transfer: Reduce the risk by sharing some of the consequences with another party", "en": true, "q": ["初級科目二 3-1-101"]}, {"n": "NIST SP 800-40r4 §3.4", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf", "t": "A maintenance group is a set of assets with similar characteristics that generally have the same software maintenance needs", "en": true, "q": ["初級科目二 3-1-102"]}, {"n": "NIST SP 800-40r4 §2.3", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf", "t": "A patch’s deployment can be verified to ensure that it has been installed successfully and taken effect.", "en": true, "q": ["初級科目二 3-1-103"]}, {"n": "資通系統防護基準（附表十）漏洞修復", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "系統之漏洞修復應測試有效性及潛在影響，並定期更新。", "en": false, "q": ["初級科目二 3-1-104"]}, {"n": "資通系統防護基準（附表十）資料備份", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "應定期測試備份資料，以驗證備份媒體之可靠性及資訊之完整性。", "en": false, "q": ["初級科目二 3-2-100"]}, {"n": "資通系統防護基準（附表十）資料備份", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "應建立資料異地備份機制。", "en": false, "q": ["初級科目二 3-2-101"]}, {"n": "資通系統防護基準（附表十）系統備援", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "於最大可容忍中斷時間內，由備援設備或其他方式取代並提供服務。", "en": false, "q": ["初級科目二 3-2-102"]}, {"n": "資通系統防護基準（附表十）系統備援", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "訂定資通系統從中斷後至重新恢復服務之最大可容忍中斷時間要求。", "en": false, "q": ["初級科目二 3-2-103"]}, {"n": "NIST SP 800-34r1 §3.4.3", "u": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf", "t": "Warm Sites are partially equipped office spaces that contain some or all of the system hardware, software, telecommunications, and power sources.", "en": true, "q": ["初級科目二 3-2-104"]}, {"n": "NIST SP 800-34r1 §3.4.3", "u": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf", "t": "Hot Sites are facilities appropriately sized to support system requirements", "en": true, "q": ["初級科目二 3-2-105"]}, {"n": "NIST SP 800-34r1 §3.4.2", "u": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf", "t": "A differential backup stores files that were created or modified since the last full backup.", "en": true, "q": ["初級科目二 3-2-106"]}, {"n": "NIST SP 800-61r3 §RC.RP-03", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf", "t": "The integrity of backups and other restoration assets is verified before using them for restoration", "en": true, "q": ["初級科目二 3-2-107"]}, {"n": "NIST SP 800-34r1 §3.2.1", "u": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf", "t": "The RPO represents the point in time, prior to a disruption or system outage, to which mission/business process data must be recovered", "en": true, "q": ["初級科目二 3-2-109"]}, {"n": "NIST SP 800-34r1 §3.2.1", "u": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf", "t": "the RTO must normally be shorter than the MTD.", "en": true, "q": ["初級科目二 3-2-110"]}, {"n": "資通系統防護基準（附表十）記錄事件", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "訂定日誌之記錄時間週期及留存政策，並保留日誌至少六個月。", "en": false, "q": ["初級科目二 3-3-100"]}, {"n": "資通系統防護基準（附表十）日誌資訊之保護", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "定期備份日誌至原系統外之其他實體系統。", "en": false, "q": ["初級科目二 3-3-101"]}, {"n": "資通系統防護基準（附表十）時戳及校時", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "系統內部時鐘應定期與基準時間源進行同步。", "en": false, "q": ["初級科目二 3-3-102"]}, {"n": "NIST SP 800-61r3 §DE.AE-03", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf", "t": "Information is correlated from multiple sources", "en": true, "q": ["初級科目二 3-3-103"]}, {"n": "NIST SP 800-61r3 §DE.AE-08", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf", "t": "Incidents are declared when adverse events meet the defined incident criteria", "en": true, "q": ["初級科目二 3-3-104"]}, {"n": "NIST SP 800-61r3 §RS.MI-01", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf", "t": "Containment refers to preventing the expansion of an incident.", "en": true, "q": ["初級科目二 3-3-105"]}, {"n": "NIST SP 800-61r3 §RS.MA-03", "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf", "t": "Incidents are categorized and prioritized", "en": true, "q": ["初級科目二 3-3-106"]}, {"n": "資通系統防護基準（附表十）資通系統監控", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "資通系統應採用自動化工具監控進出之通信流量", "en": false, "q": ["初級科目二 3-3-107"]}, {"n": "資通系統防護基準（附表十）資通系統監控", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "發現資通系統有被入侵跡象時，應通報機關特定人員。", "en": false, "q": ["初級科目二 3-3-108"]}, {"n": "資通系統防護基準（附表十）日誌處理失效之回應", "u": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000410775&lan=C", "t": "資通系統於日誌處理失效時，應採取適當之行動。", "en": false, "q": ["初級科目二 3-3-109"]}];
 function vUpdates(){
   var h='<button class="btn ghost" data-act="updOff" style="margin:0 0 8px -8px">← 返回我的</button><h2>更新對照（'+UPD.ver+'）</h2>';
   h+='<div class="callout tip"><b>查核至 '+esc(UPD.checked)+'</b><p>做法：講義、速記卡逐條讀；3,963 題讀過一輪篩出法規與標準相關內容，再回查主管機關或標準組織公告（少數依媒體報導者有註明）。一般觀念題沒有逐題找官方來源。之後若有新公告，仍以官方為準。</p></div>';
   ['勘誤','法規／標準更新','補充說明'].forEach(function(t){var l=UPD.items.filter(function(u){return u.type===t;});h+='<div class="glabel">'+t+'（'+l.length+'）</div>';
     l.forEach(function(u){h+='<details class="upd"><summary>'+esc(u.t)+'</summary><div>'+updOne(u.id)+(u.q.length?'<p class="sm muted">相關題號：'+esc(u.q.join('、'))+'</p>':'')+'</div></details>';});});
+  h+='<div class="glabel">v2.13 新題目比對到的原文（'+REFS.length+' 則，2026-12-31）</div>';
+  REFS.forEach(function(r){h+='<details class="upd" style="overflow-wrap:anywhere"><summary>'+esc(r.n)+'</summary><div><p><a href="'+esc(r.u)+'" target="_blank" rel="noopener">官方原文連結</a></p><p>'+(r.en?'原文（英文）：':'原文：')+'「'+esc(r.t)+'」</p><p class="sm muted">相關題號：'+esc(r.q.join('、'))+'</p></div></details>';});
   h+='<div class="glabel">查過、沒有變動</div><div class="card"><ul>'+UPD.same.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
   h+='<div class="glabel">待確認（維持原寫法）</div><div class="card"><ul>'+UPD.pend.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
   return h;
 }
 var CHANGELOG=[
+ ['v2.13','2026-12-31',["初級科目二 4 個章節依 116 簡章改名，補上容器安全、弱點因應、備援技術、偵測回應的講義（🆕）", "新增 86 題：初級科目二 40 題、中級科目一難題 46 題；有官方原文的題目附查核紀錄", "中級速記卡補到每科 90 張", "中級科目一「職務區隔」「風險處理實務」講義加厚"]],
+ ['v2.12','2026-12-31',["新增「大字」按鈕", "新增匿名意見回饋、「👋 這個 App 我有在用」", "考試日期改為 116 年度，講義「考試資訊」加上 115→116 簡章新舊對照"]],
  ['v2.11','2026-12-31',["標題旁新增「ⓘ 關於」與「↗ 分享」", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "「關於」的說明更正為初級、中級"]],
  ['v2.10','2026-12-27',['每累積作答 100 題，首頁提醒備份','匯入會覆蓋現有紀錄時，先詢問確認']],
  ['v2.9','2026-12-27',['標題旁直接顯示版本號','網路不穩抓不到資料時，會自動重試，並提供「重新載入」按鈕','離線備份沒抓齊時，保留上一版備份']],
@@ -1068,7 +1091,7 @@ var CHANGELOG=[
  ['v1.3','2026-12-20',['題庫擴充到 768 題，新增 52 題長題幹的情境難題，涵蓋存取控制、加密、風險、事件處理、營運持續與法規','題庫難題比例提高到約 27%']],
  ['v1.2','2026-12-20',['題庫擴充到 716 題，補強存取控制、加密、風險評鑑、事件處理與營運持續','新增更多情境難題，並補上較基礎的觀念題','審題表同步更新']],
  ['v1.1','2026-12-20',['題庫擴充到 658 題，補強資產分類盤點、資安法規、存取控制與備援等主題','新增較長題幹的情境難題，題幹語氣更貼近官方，選項字數維持平均','改寫了幾題與官方試題情境太接近的題目']],
- ['v1.0','2026-12-20',['科目一「資訊安全管理概論」上線：講義 9 個主題，含學習指引勘誤註記與官方已考的指引外新趨勢','題庫 547 題、速記卡 92 張，題幹語氣貼近官方，選項長度已平衡','模擬考依評鑑內容占比抽題，難題約四成','駭客與 SOC 終端機風格，閱讀與作答頁已關閉特效以保護眼睛']]
+ ['v1.0','2026-12-20',['科目一「資訊安全管理概論」上線：講義 9 個主題，含學習指引勘誤註記與官方已考的指引外新趨勢','題庫 547 題、速記卡 92 張，題幹語氣貼近官方，選項長度已平衡','模擬考依主題比例抽題，難題約四成','駭客與 SOC 終端機風格，閱讀與作答頁已關閉特效以保護眼睛']]
 ];
 function vLog(){
   var h='<button class="btn ghost" data-act="logOff" style="margin:0 0 8px -8px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">版本紀錄</h2></div>';
@@ -1085,6 +1108,7 @@ function vMe(){
   h+='<button class="item" data-act="aboutOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📖</span><span class="grow"><span class="t">關於這個 App</span><br><span class="s">設計初衷、使用方法、作者與製作說明</span></span><span class="r">›</span></button>';
   h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（'+UPD.ver+'）</span><br><span class="s">法規與標準改了什麼、依據為何</span></span></button>';
   h+='<button class="item" data-act="logOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📝</span><span class="grow"><span class="t">版本紀錄</span><br><span class="s">目前 '+CHANGELOG[0][0]+'・'+CHANGELOG[0][1]+'，看看每次改了什麼</span></span><span class="r">›</span></button>';
+  h+='<div class="glabel">意見回饋</div><div style="margin:0 0 16px">'+fbAllBtn()+hiBtn()+'</div>';
   h+='<div class="card"><div class="row between"><div class="grow"><b>訪客模式</b><div class="sm muted">'+(GUEST?'目前開啟中：不儲存任何紀錄，關閉頁面即清空。':'開啟後不儲存任何資料，關閉頁面就全部清空。')+'</div></div><button class="btn '+(GUEST?'pri':'')+'" data-act="'+(GUEST?'guestOff':'guestOn')+'">'+(GUEST?'關閉':'開啟')+'</button></div><details style="margin-top:8px"><summary>隱私與資料說明</summary><div class="sm"><p>沒有登入、帳號或密碼，也不蒐集個人資料、不使用 Cookie 或追蹤工具。</p><p>答題紀錄、錯題與進度只存在你自己這支裝置的瀏覽器裡，不會傳到任何地方；換裝置需自行匯出備份碼。要清除，到本頁最下方「清除所有學習紀錄」。</p><p>想一開始就進入訪客模式，可在網址最後加上 #guest。</p></div></details></div>';
   h+='<div class="stats"><div class="stat"><b>'+st.done+'/'+st.n+'</b><span>已答題數</span></div><div class="stat"><b>'+(st.done?pct(st.good,st.done)+'%':'–')+'</b><span>最近答對率</span></div><div class="stat"><b>'+wrongIds.length+'</b><span>錯題本</span></div></div>';
   h+=vRadar();
@@ -1207,6 +1231,7 @@ function shareApp(){
 }
 var A={
   share:shareApp,
+  big:function(){BIG=!BIG;try{localStorage.setItem(BIGKEY,BIG?'1':'0');}catch(e){}applyBig();},
   tab:function(v){if(v!=='me'){ui.upd=false;ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
   openSec:function(v){ui.sec=v;ui.tab='learn';ui.top=true;if(v!=='INFO'){S.lastSec=v;save();}render();},
   backSec:function(){ui.sec=null;ui.top=true;render();},
@@ -1382,7 +1407,7 @@ loadJSON('subjects').then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v2.11",CHECKED="2026-12-24",NOTES=["標題旁新增「ⓘ 關於」與「↗ 分享」", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "「關於」的說明更正為初級、中級", "更新不會清掉你的學習紀錄"],KEY="ipas-isec-seen";
+var CUR="v2.13",CHECKED="2026-12-31",NOTES=["初級科目二 4 個章節依 116 簡章改名，補上容器安全、弱點因應、備援技術、偵測回應的講義（🆕）", "新增 86 題：初級科目二 40 題、中級科目一難題 46 題；有官方原文的題目附查核紀錄", "中級速記卡補到每科 90 張", "新增「大字」按鈕、匿名意見回饋、「👋 這個 App 我有在用」", "考試日期改為 116 年度，「考試資訊」有 115→116 新舊對照", "更新不會清掉你的學習紀錄"],KEY="ipas-isec-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
