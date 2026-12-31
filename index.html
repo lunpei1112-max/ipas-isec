@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>iPAS資訊安全工程師的攻防戰</title><meta name="theme-color" content="#16181C"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="攻防戰"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>iPAS資訊安全工程師的攻防戰</title><meta name="theme-color" content="#16181C"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="攻防戰"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta property="og:type" content="website"><meta property="og:site_name" content="iPAS資訊安全工程師的攻防戰"><meta property="og:title" content="iPAS資訊安全工程師的攻防戰"><meta property="og:description" content="iPAS 資訊安全工程師初級、中級講義、題庫與模擬考。免費使用，個人製作，非官方。"><meta property="og:url" content="https://lunpei1112-max.github.io/ipas-isec/"><meta property="og:image" content="https://lunpei1112-max.github.io/ipas-isec/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="zh_TW"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="iPAS 資訊安全工程師初級、中級講義、題庫與模擬考。免費使用，個人製作，非官方。"></head><body>
 <meta name="claude:search" content="手機優先的資安備考 App，供 iPAS 資訊安全工程師初級能力鑑定練習：講義、刷題、模擬考、錯題本、速記卡與風險計算工具，駭客與 SOC 終端機風格。名稱為「iPAS資訊安全工程師的攻防戰」。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -470,9 +470,11 @@ body[data-tab="learn"] main,body[data-tab="learn"] main p,body[data-tab="learn"]
 .callout.fix{background:color-mix(in srgb,#FF5A3C 12%,var(--surface));border:1px solid color-mix(in srgb,#FF5A3C 50%,transparent);border-left:6px solid #FF5A3C;color:#FFE3DC}.callout.fix>b{color:#FF9A80}
 .top h1 #appver{-webkit-text-fill-color:#C9D1E0!important;color:#C9D1E0}
 .updc{background:#8a5a12;color:#fff}.upd summary{font-weight:600}.upd a,.updi a{color:var(--accent);word-break:break-all}.updi{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}.updi p{margin:0 0 6px}
+/* v2.11 標題旁的關於、分享 */
+.aboutbtn{background:transparent;color:var(--hd-ink);-webkit-text-fill-color:currentColor;border:1px solid color-mix(in srgb,var(--hd-ink) 45%,transparent);border-radius:99px;padding:2px 6px;font-family:inherit;font-size:12px;font-weight:400;min-height:28px;white-space:nowrap;cursor:pointer}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="font-size:11px;font-weight:400;margin-left:6px;white-space:nowrap">v2.10</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS資訊安全工程師的攻防戰 <small id="appver" style="font-size:11px;font-weight:400;margin-left:6px;white-space:nowrap">v2.11</small> <button type="button" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -997,7 +999,7 @@ function nv(id){var v=parseFloat($('#'+id).value);return isNaN(v)?null:v;}
 /* ---------- views: about ---------- */
 function vAbout(){
   var m=D.notes.meta,h='<button class="btn ghost" data-act="aboutOff" style="margin:0 0 8px -8px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">關於這個 App</h2></div>';
-  h+='<div class="hello" style="margin-top:0"><p class="muted">iPAS 資訊安全工程師 初級 備考練習工具<br>個人製作，非官方</p></div>';
+  h+='<div class="hello" style="margin-top:0"><p class="muted">iPAS 資訊安全工程師 初級、中級 備考練習工具<br>個人製作，非官方</p></div>';
   h+='<div class="free"><b>📘 免費分享</b><br>這個 App 完全免費，是為了幫助同樣準備考試的朋友而做，沒有任何商業用途。歡迎個人學習使用與轉傳連結；轉載內容請註明出處。</div>';
   h+='<div class="callout tip"><b>持續查核</b><p>法規與標準內容查核至 '+UPD.checked+'（'+UPD.ver+'）。做法與改動列在「我的 → 更新對照」。</p></div>';
   h+='<details open><summary>設計初衷</summary><div><p>資安考試最怕的是背完定義，遇到情境題還是不知道怎麼選。這個 App 把每一題都做成小型的「攻防演練」：先看出題幹裡決定答案的條件，再逐一檢查每個誘答選項錯在哪裡。</p><p>也歡迎已經在 SOC、資訊部門工作的朋友拿來溫故知新。</p></div></details>';
@@ -1044,6 +1046,7 @@ function vUpdates(){
   return h;
 }
 var CHANGELOG=[
+ ['v2.11','2026-12-31',["標題旁新增「ⓘ 關於」與「↗ 分享」", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "「關於」的說明更正為初級、中級"]],
  ['v2.10','2026-12-27',['每累積作答 100 題，首頁提醒備份','匯入會覆蓋現有紀錄時，先詢問確認']],
  ['v2.9','2026-12-27',['標題旁直接顯示版本號','網路不穩抓不到資料時，會自動重試，並提供「重新載入」按鈕','離線備份沒抓齊時，保留上一版備份']],
  ['v2.8','2026-12-27',['新增更新提示：改版後第一次開啟，會告訴你改了什麼','使用中若線上有更新版，會出現「點此更新」','更新不會清掉你的學習紀錄']],
@@ -1196,7 +1199,14 @@ function calcKey(k){
 function calcPad(act){
   return '<div class="pad">'+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+'].map(function(k){var cls=/[÷×−+]/.test(k)?'op':'';return '<button class="'+cls+'" data-act="'+act+'" data-v="'+k+'">'+k+'</button>';}).join('')+'<button class="eq" data-act="'+act+'" data-v="=" style="grid-column:1/-1">＝</button></div>';
 }
+function shareApp(){
+  var d={title:"iPAS資訊安全工程師的攻防戰",text:"iPAS 資訊安全工程師初級、中級講義、題庫與模擬考。免費使用，個人製作，非官方。",url:"https://lunpei1112-max.github.io/ipas-isec/"};
+  function done(){var b=document.getElementById('sharebtn');if(!b)return;b.textContent='✓ 已複製';setTimeout(function(){b.textContent='↗ 分享';},2000);}
+  function copy(){var s=d.title+'\n'+d.text+'\n'+d.url;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){prompt('請複製網址',d.url);});else prompt('請複製網址',d.url);}
+  if(navigator.share)navigator.share(d).catch(function(e){if(!e||e.name!=='AbortError')copy();});else copy();
+}
 var A={
+  share:shareApp,
   tab:function(v){if(v!=='me'){ui.upd=false;ui.about=false;ui.log=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
   openSec:function(v){ui.sec=v;ui.tab='learn';ui.top=true;if(v!=='INFO'){S.lastSec=v;save();}render();},
   backSec:function(){ui.sec=null;ui.top=true;render();},
@@ -1372,7 +1382,7 @@ loadJSON('subjects').then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v2.10",CHECKED="2026-12-24",NOTES=["每累積作答 100 題，首頁提醒備份", "匯入會覆蓋現有紀錄時，先詢問確認", "更新不會清掉你的學習紀錄"],KEY="ipas-isec-seen";
+var CUR="v2.11",CHECKED="2026-12-24",NOTES=["標題旁新增「ⓘ 關於」與「↗ 分享」", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "「關於」的說明更正為初級、中級", "更新不會清掉你的學習紀錄"],KEY="ipas-isec-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
